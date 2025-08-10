@@ -1,4 +1,5 @@
-﻿using LibraryAPI.Application.Abstractions;
+﻿using LibraryAPI.Application.Repositories.AdminRepos;
+using LibraryAPI.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryAPI_WebAPI.Controllers
@@ -7,17 +8,33 @@ namespace LibraryAPI_WebAPI.Controllers
     [ApiController]
     public class AdminController : Controller
     {
-        private readonly IAdminService _adminService;
-        public AdminController(IAdminService adminService)
+        private readonly IReadAdminRepo _readAdminRepo;
+        private readonly IWriteAdminRepo _writeAdminRepo;
+
+        public AdminController(IWriteAdminRepo writeAdminRepo, IReadAdminRepo readAdminRepo)
         {
-            _adminService = adminService;
+            _writeAdminRepo = writeAdminRepo;
+            _readAdminRepo = readAdminRepo;
         }
 
         [HttpGet("GetAllAdmins")]
-        public async Task<IActionResult> GetAllAdmins()
+        public IQueryable<Admin> GetAllAdmins()
         {
-            var admins = await _adminService.GetAllAdminsSync();
-            return Ok(admins);
+            return _readAdminRepo.GetAll();
         }
+
+        [HttpGet("GetAdminById/{id}")]
+        public Task<Admin> GetAdminById(Guid id)
+        {
+            return _readAdminRepo.GetByIdAsync(id);
+        }
+
+        [HttpPost("AddAdmin")]
+        public async Task<Admin> AddAdmin([FromBody] Admin admin)
+        {
+            return await _writeAdminRepo.AddAsync(admin);
+        }
+
+
     }
 }

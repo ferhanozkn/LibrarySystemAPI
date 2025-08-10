@@ -1,7 +1,7 @@
 ﻿using LibraryAPI.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace LibraryAPI.Persistance.Contexts
+namespace LibraryAPI.Persistence.Contexts
 {
     public class AppDbContext : DbContext
     {

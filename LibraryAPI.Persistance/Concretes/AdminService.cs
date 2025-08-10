@@ -1,14 +1,9 @@
-﻿using LibraryAPI.Application.Dtos.AdminDtos;
-using LibraryAPI.Application.Abstractions;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using LibraryAPI.Persistance.Contexts;
+﻿using LibraryAPI.Application.Abstractions;
+using LibraryAPI.Application.Dtos.AdminDtos;
+using LibraryAPI.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
 
-namespace LibraryAPI.Persistance.Concretes
+namespace LibraryAPI.Persistence.Concretes
 {
     public class AdminService : IAdminService
     {

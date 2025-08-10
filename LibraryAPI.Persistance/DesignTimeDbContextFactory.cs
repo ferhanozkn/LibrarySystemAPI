@@ -1,4 +1,4 @@
-﻿using LibraryAPI.Persistance.Contexts;
+﻿using LibraryAPI.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;

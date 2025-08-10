@@ -8,9 +8,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LibraryAPI.Persistance.Repositories
+namespace LibraryAPI.Persistence.Repositories
 {
-    public class WriteRepository<T> : IWriteRepository<T> where T : BaseEntity
+    public class WriteRepository<T> : IWriteRepository<T> where T : BaseEntity,new()
     {
         private readonly DbContext _context;
         public WriteRepository(DbContext context)
@@ -33,28 +33,34 @@ namespace LibraryAPI.Persistance.Repositories
             return entities;
         }
 
-        public async Task<bool> RemoveAsync(T entity)
+        public bool Remove(T entity)
         {
             EntityEntry<T> entry = Table.Remove(entity);
-            return await _context.SaveChangesAsync() > 0;
+            return entry.State == EntityState.Deleted;
         }
 
-        public async Task<bool> RemoveByIdAsync(Guid id)
+        public bool RemoveById(Guid id)
         {
-           var entity = await Table.FindAsync(id);
-            if (entity == null)
+            var entity = Table.Find(id);
+            if (entity != null)
             {
-                return false; // Entity not found
+                return false;
             }
             Table.Remove(entity);
-            return await _context.SaveChangesAsync() > 0;
+            _context.SaveChanges();
+            return true; // Successfully removed
         }
 
-        public async Task<T> UpdateAsync(T entity)
+        public async Task<T> UpdateAsync(T Entity)
         {
-            Table.Update(entity);
+            if (Entity is null) throw new ArgumentNullException(nameof(Entity));
+            if (Entity.Id == Guid.Empty) throw new ArgumentException("Id boş olamaz.", nameof(Entity));
+
+            EntityEntry entry = Table.Update(Entity);
+            entry.State = EntityState.Modified; 
+         
             await _context.SaveChangesAsync();
-            return entity;
+            return Entity; // Successfully updated
         }
     }
 }

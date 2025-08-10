@@ -22,7 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\LibraryAPI.Application\LibraryAPI.Application.csproj" />
-    <ProjectReference Include="..\LibraryAPI.Persistance\LibraryAPI.Persistance.csproj" />
+    <ProjectReference Include="..\LibraryAPI.Persistance\LibraryAPI.Persistence.csproj" />
   </ItemGroup>
 
 </Project>

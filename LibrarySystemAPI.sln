@@ -15,7 +15,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryAPI.Domain", "Librar
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryAPI.Infrastructure", "LibraryAPI.Infrastructure\LibraryAPI.Infrastructure.csproj", "{56D39EF1-5CF6-432F-B912-A4F868823E13}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryAPI.Persistance", "LibraryAPI.Persistance\LibraryAPI.Persistance.csproj", "{652494E6-DEDF-405D-A21D-82228D5D4AE4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryAPI.Persistence", "LibraryAPI.Persistance\LibraryAPI.Persistence.csproj", "{652494E6-DEDF-405D-A21D-82228D5D4AE4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryAPI_WebAPI", "LibraryAPI_WebAPI\LibraryAPI_WebAPI.csproj", "{3615EF4F-5DB2-4914-8310-1418297CAC38}"
 EndProject

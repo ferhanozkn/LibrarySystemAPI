@@ -1,10 +1,13 @@
-﻿using LibraryAPI.Application.Abstractions;
-using LibraryAPI.Persistance.Concretes;
-using LibraryAPI.Persistance.Contexts;
+﻿using LibraryAPI.Application.Repositories.AdminOperationRepos;
+using LibraryAPI.Application.Repositories.AdminRepos;
+using LibraryAPI.Persistance;
+using LibraryAPI.Persistence.Contexts;
+using LibraryAPI.Persistence.Repositories.AdminOperationRepos;
+using LibraryAPI.Persistence.Repositories.AdminRepos;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace LibraryAPI.Persistance
+namespace LibraryAPI.Persistence
 {
     public static class ServiceRegistration
     {
@@ -13,7 +16,10 @@ namespace LibraryAPI.Persistance
 
             services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlServer(Configuration.ConnectionString)); // Replace with your actual connection string
-            services.AddScoped<IAdminService, AdminService>();
+            services.AddScoped<IReadAdminOperationRepo, ReadAdminOperationRepo>();
+            services.AddScoped<IWriteAdminOperationRepo, WriteAdminOperationRepo>();
+            services.AddScoped<IReadAdminRepo, ReadAdminRepo>();
+            services.AddScoped<IWriteAdminRepo, WriteAdminRepo>();
             /*services.AddSingleton<IBookService, BookService>();
             services.AddSingleton<IUserService, UserService>();
             services.AddSingleton<IBorrowRecordService, BorrowRecordService>();

@@ -6,9 +6,8 @@ namespace LibraryAPI.Application.Repositories
     {
         Task<T> AddAsync(T entity);
         Task<IEnumerable<T>> AddRangeAsync(IEnumerable<T> entities);
-        Task<T> UpdateAsync(T entity);
-        Task<bool> RemoveAsync(T entity);
-        Task<bool> RemoveByIdAsync(Guid id);
-
+        Task<T> UpdateAsync(T Entity);
+        bool Remove(T entity);
+        bool RemoveById(Guid id);
     }
 }
