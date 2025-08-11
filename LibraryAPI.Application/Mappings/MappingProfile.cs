@@ -1,11 +1,8 @@
 ﻿using AutoMapper;
+using LibraryAPI.Application.Dtos.AdminDtos;
 using LibraryAPI.Application.Dtos.AdminOperationDtos;
+using LibraryAPI.Application.Dtos.AuthorDtos;
 using LibraryAPI.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LibraryAPI.Application.Mappings
 {
@@ -13,12 +10,18 @@ namespace LibraryAPI.Application.Mappings
     {
         public MappingProfile()
         {
-            CreateMap<AdminOperation, AdminOperationDto>()
-                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Id))
-                .ForMember(dest => dest.ActionType, opt => opt.MapFrom(src => src.ActionType))
-                .ForMember(dest => dest.ActionDateTime, opt => opt.MapFrom(src => src.ActionDateTime))
-                .ForMember(dest => dest.TargetTable, opt => opt.MapFrom(src => src.TargetTable))
-                .ForMember(dest => dest.Description, opt => opt.MapFrom(src => src.Description));
+            CreateMap<AdminOperation, AdminOperationDto>().ReverseMap();
+            CreateMap<CreateAdminOperationDto, AdminOperation>();
+            CreateMap<UpdateAdminOperationDto, AdminOperation>();
+
+            CreateMap<Admin, AdminDto>().ReverseMap();
+            CreateMap<CreateAdminDto, Admin>();
+            CreateMap<UpdateAdminDto, Admin>();
+
+            CreateMap<Author, AuthorDto>().ReverseMap();
+            CreateMap<CreateAuthorDto, Author>();
+            CreateMap<UpdateAuthorDto, Author>();
+
         }
     }
 }

@@ -1,9 +1,11 @@
 ﻿using LibraryAPI.Application.Repositories.AdminOperationRepos;
 using LibraryAPI.Application.Repositories.AdminRepos;
+using LibraryAPI.Application.Repositories.AuthorRepos;
 using LibraryAPI.Persistance;
 using LibraryAPI.Persistence.Contexts;
 using LibraryAPI.Persistence.Repositories.AdminOperationRepos;
 using LibraryAPI.Persistence.Repositories.AdminRepos;
+using LibraryAPI.Persistence.Repositories.AuthorRepos;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -20,10 +22,9 @@ namespace LibraryAPI.Persistence
             services.AddScoped<IWriteAdminOperationRepo, WriteAdminOperationRepo>();
             services.AddScoped<IReadAdminRepo, ReadAdminRepo>();
             services.AddScoped<IWriteAdminRepo, WriteAdminRepo>();
-            /*services.AddSingleton<IBookService, BookService>();
-            services.AddSingleton<IUserService, UserService>();
-            services.AddSingleton<IBorrowRecordService, BorrowRecordService>();
-            services.AddSingleton<IAdminOperationService, AdminOperationService>();*/
+            services.AddScoped<IReadAuthorRepo, ReadAuthorRepo>();
+            services.AddScoped<IWriteAuthorRepo, WriteAuthorRepo>();
+
         }
     }
 }

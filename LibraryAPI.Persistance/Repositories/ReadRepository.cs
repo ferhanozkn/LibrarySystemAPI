@@ -1,13 +1,9 @@
-﻿using LibraryAPI.Application.Repositories;
+﻿using AutoMapper.QueryableExtensions;
+using LibraryAPI.Application.Repositories;
 using LibraryAPI.Domain.Entities.Common;
 using LibraryAPI.Persistence.Contexts;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LibraryAPI.Persistence.Repositories
 {
@@ -20,9 +16,8 @@ namespace LibraryAPI.Persistence.Repositories
         }
 
         public DbSet<T> Table => _context.Set<T>();
-
-        public IQueryable<T> GetAll()
-            => Table;
+        public IList<T> GetAll()
+           => Table.ToList();
 
 
         public async Task<T> GetByIdAsync(Guid id)

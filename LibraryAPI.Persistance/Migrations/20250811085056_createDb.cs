@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace LibraryAPI.Persistance.Migrations
+namespace LibraryAPI.Persistence.Migrations
 {
     /// <inheritdoc />
     public partial class createDb : Migration
@@ -15,8 +15,7 @@ namespace LibraryAPI.Persistance.Migrations
                 name: "Admins",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -34,8 +33,7 @@ namespace LibraryAPI.Persistance.Migrations
                 name: "Authors",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -51,8 +49,7 @@ namespace LibraryAPI.Persistance.Migrations
                 name: "Categories",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -67,8 +64,7 @@ namespace LibraryAPI.Persistance.Migrations
                 name: "Languages",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     LangName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LangCode = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -83,8 +79,7 @@ namespace LibraryAPI.Persistance.Migrations
                 name: "Publishers",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     EstablishedYear = table.Column<int>(type: "int", nullable: false),
                     EstablishedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -105,8 +100,7 @@ namespace LibraryAPI.Persistance.Migrations
                 name: "Students",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -130,14 +124,12 @@ namespace LibraryAPI.Persistance.Migrations
                 name: "AdminOperations",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    ActionType = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ActionType = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     ActionDateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    TargetTable = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    TargetTable = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
                     AdminId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    AdminId1 = table.Column<int>(type: "int", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
@@ -145,8 +137,8 @@ namespace LibraryAPI.Persistance.Migrations
                 {
                     table.PrimaryKey("PK_AdminOperations", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_AdminOperations_Admins_AdminId1",
-                        column: x => x.AdminId1,
+                        name: "FK_AdminOperations_Admins_AdminId",
+                        column: x => x.AdminId,
                         principalTable: "Admins",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -156,20 +148,15 @@ namespace LibraryAPI.Persistance.Migrations
                 name: "Books",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ISBN = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PublishedYear = table.Column<int>(type: "int", nullable: false),
                     PublishedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    CategoryId1 = table.Column<int>(type: "int", nullable: false),
                     CategoryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    PublisherId1 = table.Column<int>(type: "int", nullable: false),
                     PublisherId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    AuthorId1 = table.Column<int>(type: "int", nullable: false),
                     AuthorId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    LanguageId1 = table.Column<int>(type: "int", nullable: false),
                     LanguageId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
@@ -178,26 +165,26 @@ namespace LibraryAPI.Persistance.Migrations
                 {
                     table.PrimaryKey("PK_Books", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Books_Authors_AuthorId1",
-                        column: x => x.AuthorId1,
+                        name: "FK_Books_Authors_AuthorId",
+                        column: x => x.AuthorId,
                         principalTable: "Authors",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Books_Categories_CategoryId1",
-                        column: x => x.CategoryId1,
+                        name: "FK_Books_Categories_CategoryId",
+                        column: x => x.CategoryId,
                         principalTable: "Categories",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Books_Languages_LanguageId1",
-                        column: x => x.LanguageId1,
+                        name: "FK_Books_Languages_LanguageId",
+                        column: x => x.LanguageId,
                         principalTable: "Languages",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Books_Publishers_PublisherId1",
-                        column: x => x.PublisherId1,
+                        name: "FK_Books_Publishers_PublisherId",
+                        column: x => x.PublisherId,
                         principalTable: "Publishers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -207,12 +194,10 @@ namespace LibraryAPI.Persistance.Migrations
                 name: "BorrowRecords",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     BorrowDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ReturnedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Status = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    StudentId1 = table.Column<int>(type: "int", nullable: false),
                     StudentId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
@@ -221,8 +206,8 @@ namespace LibraryAPI.Persistance.Migrations
                 {
                     table.PrimaryKey("PK_BorrowRecords", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_BorrowRecords_Students_StudentId1",
-                        column: x => x.StudentId1,
+                        name: "FK_BorrowRecords_Students_StudentId",
+                        column: x => x.StudentId,
                         principalTable: "Students",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -232,12 +217,9 @@ namespace LibraryAPI.Persistance.Migrations
                 name: "BorrowItems",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     BookId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    BookId1 = table.Column<int>(type: "int", nullable: false),
                     BorrowRecordId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    BorrowRecordId1 = table.Column<int>(type: "int", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
@@ -245,58 +227,58 @@ namespace LibraryAPI.Persistance.Migrations
                 {
                     table.PrimaryKey("PK_BorrowItems", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_BorrowItems_Books_BookId1",
-                        column: x => x.BookId1,
+                        name: "FK_BorrowItems_Books_BookId",
+                        column: x => x.BookId,
                         principalTable: "Books",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_BorrowItems_BorrowRecords_BorrowRecordId1",
-                        column: x => x.BorrowRecordId1,
+                        name: "FK_BorrowItems_BorrowRecords_BorrowRecordId",
+                        column: x => x.BorrowRecordId,
                         principalTable: "BorrowRecords",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_AdminOperations_AdminId1",
+                name: "IX_AdminOperations_AdminId",
                 table: "AdminOperations",
-                column: "AdminId1");
+                column: "AdminId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Books_AuthorId1",
+                name: "IX_Books_AuthorId",
                 table: "Books",
-                column: "AuthorId1");
+                column: "AuthorId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Books_CategoryId1",
+                name: "IX_Books_CategoryId",
                 table: "Books",
-                column: "CategoryId1");
+                column: "CategoryId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Books_LanguageId1",
+                name: "IX_Books_LanguageId",
                 table: "Books",
-                column: "LanguageId1");
+                column: "LanguageId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Books_PublisherId1",
+                name: "IX_Books_PublisherId",
                 table: "Books",
-                column: "PublisherId1");
+                column: "PublisherId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_BorrowItems_BookId1",
+                name: "IX_BorrowItems_BookId",
                 table: "BorrowItems",
-                column: "BookId1");
+                column: "BookId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_BorrowItems_BorrowRecordId1",
+                name: "IX_BorrowItems_BorrowRecordId",
                 table: "BorrowItems",
-                column: "BorrowRecordId1");
+                column: "BorrowRecordId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_BorrowRecords_StudentId1",
+                name: "IX_BorrowRecords_StudentId",
                 table: "BorrowRecords",
-                column: "StudentId1");
+                column: "StudentId");
         }
 
         /// <inheritdoc />

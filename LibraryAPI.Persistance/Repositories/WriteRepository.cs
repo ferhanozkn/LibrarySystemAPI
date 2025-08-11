@@ -2,11 +2,6 @@
 using LibraryAPI.Domain.Entities.Common;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LibraryAPI.Persistence.Repositories
 {
@@ -42,7 +37,7 @@ namespace LibraryAPI.Persistence.Repositories
         public bool RemoveById(Guid id)
         {
             var entity = Table.Find(id);
-            if (entity != null)
+            if (entity == null)
             {
                 return false;
             }
@@ -62,5 +57,6 @@ namespace LibraryAPI.Persistence.Repositories
             await _context.SaveChangesAsync();
             return Entity; // Successfully updated
         }
+
     }
 }

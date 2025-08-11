@@ -1,11 +1,11 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using LibraryAPI.Application.Abstractions;
 using LibraryAPI.Application.Dtos.AdminOperationDtos;
 using LibraryAPI.Application.Repositories.AdminOperationRepos;
 using LibraryAPI.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace LibraryAPI_WebAPI.Controllers
 {
@@ -27,7 +27,7 @@ namespace LibraryAPI_WebAPI.Controllers
         public async Task<ActionResult<AdminOperationDto>> CreateAdminOperation([FromBody] CreateAdminOperationDto model)
         {
             // DTO -> Entity
-            var entity =mapper.Map<AdminOperation>(model);
+            var entity = mapper.Map<AdminOperation>(model);
 
             // Kaydet
             await writeAdminOperationRepo.AddAsync(entity);
@@ -42,17 +42,58 @@ namespace LibraryAPI_WebAPI.Controllers
             return CreatedAtAction(nameof(GetAdminOperationById), new { id = createdDto.Id }, createdDto);
         }
 
-        [HttpGet("{id}")]
-        public Task<AdminOperation> GetAdminOperationById(Guid id)
+        [HttpGet("GetAdminOperationById")]
+        public async Task<ActionResult<AdminOperation>> GetAdminOperationById(Guid id)
         {
-            return readAdminOperationRepo.GetByIdAsync(id);
+            var adminOperation = readAdminOperationRepo.Table
+                .Include(x => x.Admin)
+                .FirstOrDefaultAsync(x => x.Id == id);
+            if (adminOperation == null)
+            {
+                return NotFound(new { message = "Admin operation not found" });
+            }
+            return Ok(adminOperation);
         }
 
-        [HttpPost]
-        public async Task<ActionResult<AdminOperation>> CreateAdminOperation([FromBody] AdminOperation adminOperation)
+        [HttpGet("GetAllAdminOperations")]
+        public async Task<IList<AdminOperation>> GetAllAdminOperations()
         {
-            var createdAdminOperation = await writeAdminOperationRepo.AddAsync(adminOperation);
-            return CreatedAtAction(nameof(GetAdminOperationById), new { id = createdAdminOperation.Id }, createdAdminOperation);
+            return await readAdminOperationRepo.Table
+                .Include(x => x.Admin)
+                .ToListAsync();
+        }
+
+        [HttpPut("UpdateAdminOperation")]
+        public async Task<IActionResult> UpdateAdminOperation(Guid id, [FromBody] UpdateAdminOperationDto model)
+        {
+            var existingAdminOperation = await readAdminOperationRepo.GetByIdAsync(id);
+            if (existingAdminOperation == null)
+            {
+                return NotFound(new { message = "Admin operation not found" });
+            }
+            mapper.Map(model, existingAdminOperation);
+            await writeAdminOperationRepo.UpdateAsync(existingAdminOperation);
+            return Ok(new { message = "Admin Operation updated successfully" });
+        }
+
+        [HttpDelete("DeleteAdminOperations")]
+        public async Task<IActionResult> DeleteAdminOperation(Guid id)
+        {
+            var deleteAdminOperation = await readAdminOperationRepo.GetByIdAsync(id);
+
+            if (deleteAdminOperation != null)
+            {
+                var removed = writeAdminOperationRepo.RemoveById(id);
+                if (removed)
+                {
+                    return Ok(new { message = "Admin operation deleted successfully" });
+                }
+                else
+                {
+                    return StatusCode(500, new { message = "Failed to delete admin operation" });
+                }
+            }
+            return NotFound(new { message = "Admin operation not found" });
         }
     }
 }
