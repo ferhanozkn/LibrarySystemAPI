@@ -46,9 +46,9 @@ namespace LibraryAPI_WebAPI.Controllers
         }
 
         [HttpPost("AddAuthor")]
-        public async Task<ActionResult<AuthorDto>> AddAuthor([FromBody] CreateAuthorDto author)
+        public async Task<ActionResult<AuthorDto>> AddAuthor([FromBody] CreateAuthorDto model)
         {
-            var entity = _mapper.Map<Author>(author);
+            var entity = _mapper.Map<Author>(model);
             await _writeAuthorRepository.AddAsync(entity);
 
             var createdDto = await _readAuthorRepository.Table
@@ -57,6 +57,35 @@ namespace LibraryAPI_WebAPI.Controllers
                 .FirstOrDefaultAsync();
 
             return CreatedAtAction(nameof(GetAuthorById), new { id = createdDto.Id }, createdDto);
+        }
+
+        [HttpPut("UpdateAuthor")]
+        public async Task<ActionResult<AuthorDto>> UpdateAuthor(Guid id, [FromBody] UpdateAuthorDto model)
+        {
+            var existingAuthor = await _readAuthorRepository.GetByIdAsync(id);
+
+            if (existingAuthor == null)
+                return NotFound(new { message = "Author not found" });
+            _mapper.Map(model, existingAuthor);
+            var updatedDto = _mapper.Map<AuthorDto>(model);
+            return Ok(updatedDto + "Author updated successfully");
+        }
+
+        [HttpDelete("DeleteAuthor")]
+        public async Task<IActionResult> DeleteAuthor(Guid id)
+        {
+            var deleteAuthor = await _readAuthorRepository.GetByIdAsync(id);
+
+            if(deleteAuthor != null)
+            {
+                var removed = _writeAuthorRepository.RemoveById(id);
+                if (!removed)
+                    return StatusCode(500, new { message = "Failed to delete author." });
+
+                else
+                    return Ok(new { message = "Author deleted successfully" });
+            }
+            return BadRequest();
         }
     }
 }
