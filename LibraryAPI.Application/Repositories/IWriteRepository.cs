@@ -9,5 +9,6 @@ namespace LibraryAPI.Application.Repositories
         Task<T> UpdateAsync(T Entity);
         bool Remove(T entity);
         bool RemoveById(Guid id);
+        Task<int> SaveChangesAsync();
     }
 }

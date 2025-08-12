@@ -57,6 +57,7 @@ namespace LibraryAPI.Persistence.Repositories
             await _context.SaveChangesAsync();
             return Entity; // Successfully updated
         }
+        public async Task<int> SaveChangesAsync()=> await _context.SaveChangesAsync();
 
     }
 }

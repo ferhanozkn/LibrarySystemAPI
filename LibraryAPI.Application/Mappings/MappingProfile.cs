@@ -2,6 +2,12 @@
 using LibraryAPI.Application.Dtos.AdminDtos;
 using LibraryAPI.Application.Dtos.AdminOperationDtos;
 using LibraryAPI.Application.Dtos.AuthorDtos;
+using LibraryAPI.Application.Dtos.BookDtos;
+using LibraryAPI.Application.Dtos.BorrowItemDtos;
+using LibraryAPI.Application.Dtos.CategoryDtos;
+using LibraryAPI.Application.Dtos.LanguageDtos;
+using LibraryAPI.Application.Dtos.PublisherDtos;
+using LibraryAPI.Application.Dtos.StudentDtos;
 using LibraryAPI.Domain.Entities;
 
 namespace LibraryAPI.Application.Mappings
@@ -22,6 +28,29 @@ namespace LibraryAPI.Application.Mappings
             CreateMap<CreateAuthorDto, Author>();
             CreateMap<UpdateAuthorDto, Author>();
 
+            CreateMap<Book, BookDto>().ReverseMap();
+            CreateMap<CreateBookDto, Book>();
+            CreateMap<UpdateBookDto, Book>();
+
+            CreateMap<BorrowItem, BorrowItemDto>().ReverseMap();
+            CreateMap<CreateBorrowItemDto, BorrowItem>();
+            CreateMap<UpdateBorrowItemDto, BorrowItem>();
+
+            CreateMap<Category, CategoryDto>().ReverseMap();
+            CreateMap<CreateCategoryDto, Category>();
+            CreateMap<UpdateCategoryDto, Category>();
+
+            CreateMap<Language, LanguageDto>().ReverseMap();
+            CreateMap<CreateLanguageDto, Language>();
+            CreateMap<UpdateLanguageDto, Language>();
+
+            CreateMap<Publisher, PublisherDto>().ReverseMap();
+            CreateMap<CreatePublisherDto, Publisher>();
+            CreateMap<UpdatePublisherDto, Publisher>();
+
+            CreateMap<Student, StudentDto>().ReverseMap();
+            CreateMap<CreateStudentDto, Student>();
+            CreateMap<UpdateStudentDto, Student>();
         }
     }
 }

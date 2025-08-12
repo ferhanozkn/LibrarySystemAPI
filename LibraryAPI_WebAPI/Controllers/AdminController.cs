@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
-using Azure.Messaging;
 using LibraryAPI.Application.Dtos.AdminDtos;
 using LibraryAPI.Application.Repositories.AdminRepos;
 using LibraryAPI.Domain.Entities;
