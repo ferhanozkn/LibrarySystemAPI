@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using LibraryAPI.Application.Dtos.BorrowItemDtos;
 using LibraryAPI.Application.Repositories.BorrowItemRepos;
 using LibraryAPI.Domain.Entities;
+using LibraryAPI.Persistence.Repositories.BookRepos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -46,23 +47,24 @@ namespace LibraryAPI_WebAPI.Controllers
             await writeBorrowItemRepo.AddAsync(entity);
 
             var createdDto = await readBorrowItemRepo.Table.Where(a => a.Id == entity.Id)
-                .ProjectTo<BorrowItem>(mapper.ConfigurationProvider)
+                .ProjectTo<BorrowItemDto>(mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
             return CreatedAtAction(nameof(GetBorrowItemById), new { id = createdDto.Id }, createdDto);
         }
 
-        [HttpPut("UpdateBorrowItem")]
+        [HttpPut("UpdateBorrowItem/{id:guid}")]
         public async Task<ActionResult<BorrowItemDto>> UpdateBorrowItem(Guid id, [FromBody] UpdateBorrowItemDto model)
         {
-            var existingBook = await readBorrowItemRepo.GetByIdAsync(id);
-            if (existingBook == null)
+            var existingBorrowItem = await readBorrowItemRepo.GetByIdAsync(id);
+            if (existingBorrowItem == null)
                 return NotFound(new { Message = "Borrow Item not found" });
-            mapper.Map(model, existingBook);
-            var updatedDto = mapper.Map<BorrowItemDto>(model);
-            return Ok(updatedDto + "Borrow Item updated successfully");
+            mapper.Map(model, existingBorrowItem);
+            await writeBorrowItemRepo.UpdateAsync(existingBorrowItem);
+            var updatedDto = mapper.Map<BorrowItemDto>(existingBorrowItem);
+            return Ok(new { message = "BorrowItem updated successfully", data = updatedDto });
         }
 
-        [HttpDelete("DeleteBorrowItem")]
+        [HttpDelete("DeleteBorrowItem/{id:guid}")]
         public async Task<IActionResult> DeleteBorrowItem(Guid id)
         {
             var deleteBorrowItem = await readBorrowItemRepo.GetByIdAsync(id);

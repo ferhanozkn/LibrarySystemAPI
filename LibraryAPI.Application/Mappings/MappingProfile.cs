@@ -31,6 +31,8 @@ namespace LibraryAPI.Application.Mappings
             CreateMap<Book, BookDto>().ReverseMap();
             CreateMap<CreateBookDto, Book>();
             CreateMap<UpdateBookDto, Book>();
+            CreateMap<Book, ListBookDto>()
+                .ForMember(dest => dest.Language, opt => opt.MapFrom(src => src.Language));
 
             CreateMap<BorrowItem, BorrowItemDto>().ReverseMap();
             CreateMap<CreateBorrowItemDto, BorrowItem>();

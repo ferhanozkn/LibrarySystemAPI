@@ -71,7 +71,7 @@ namespace LibraryAPI_WebAPI.Controllers
             return Ok(updatedDto + "Author updated successfully");
         }
 
-        [HttpDelete("DeleteAuthor")]
+        [HttpDelete("DeleteAuthor/{id:guid}")]
         public async Task<IActionResult> DeleteAuthor(Guid id)
         {
             var deleteAuthor = await _readAuthorRepository.GetByIdAsync(id);

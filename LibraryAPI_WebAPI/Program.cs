@@ -3,12 +3,15 @@ using FluentValidation.AspNetCore;
 using LibraryAPI.Application.Mappings;
 using LibraryAPI.Application.Validations.AdminOperationValidators;
 using LibraryAPI.Persistence;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddPersistenceServices();
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+        .AddJsonOptions(x =>
+        x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateAdminOperationValidator>();
 

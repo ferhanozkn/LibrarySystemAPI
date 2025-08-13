@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using LibraryAPI.Application.Dtos.PublisherDtos;
 using LibraryAPI.Application.Repositories.PublisherRepos;
 using LibraryAPI.Domain.Entities;
+using LibraryAPI.Persistence.Repositories.BookRepos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -46,20 +47,21 @@ namespace LibraryAPI_WebAPI.Controllers
             await writePublisherRepo.AddAsync(entity);
 
             var createdDto = await readPublisherRepo.Table.Where(a => a.Id == entity.Id)
-                .ProjectTo<Publisher>(mapper.ConfigurationProvider)
+                .ProjectTo<PublisherDto>(mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
             return CreatedAtAction(nameof(GetPublisherById), new { id = createdDto.Id }, createdDto);
         }
 
-        [HttpPut("UpdatePublisher")]
+        [HttpPut("UpdatePublisher/{id:guid}")]
         public async Task<ActionResult<PublisherDto>> UpdatePublisher(Guid id, [FromBody] UpdatePublisherDto model)
         {
             var existingPublisher = await readPublisherRepo.GetByIdAsync(id);
             if (existingPublisher == null)
                 return NotFound(new { Message = "Publisher not found" });
             mapper.Map(model, existingPublisher);
-            var updatedDto = mapper.Map<PublisherDto>(model);
-            return Ok(updatedDto + "Publisher updated successfully");
+            await writePublisherRepo.UpdateAsync(existingPublisher);
+            var updatedDto = mapper.Map<PublisherDto>(existingPublisher);
+            return Ok(new { message = "Publisher updated successfully", data = updatedDto });
         }
 
         [HttpDelete("DeletePublisher")]

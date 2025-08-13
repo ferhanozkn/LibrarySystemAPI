@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using LibraryAPI.Application.Dtos.StudentDtos;
 using LibraryAPI.Application.Repositories.StudentRepos;
 using LibraryAPI.Domain.Entities;
+using LibraryAPI.Persistence.Repositories.BookRepos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -46,20 +47,21 @@ namespace LibraryAPI_WebAPI.Controllers
             await writeStudentRepo.AddAsync(entity);
 
             var createdDto = await readStudentRepo.Table.Where(a => a.Id == entity.Id)
-                .ProjectTo<Student>(mapper.ConfigurationProvider)
+                .ProjectTo<StudentDto>(mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
             return CreatedAtAction(nameof(GetStudentById), new { id = createdDto.Id }, createdDto);
         }
 
-        [HttpPut("UpdateStudent")]
+        [HttpPut("UpdateStudent/{id:guid}")]
         public async Task<ActionResult<StudentDto>> UpdateStudent(Guid id, [FromBody] UpdateStudentDto model)
         {
             var existingStudent = await readStudentRepo.GetByIdAsync(id);
             if (existingStudent == null)
                 return NotFound(new { Message = "Student not found" });
             mapper.Map(model, existingStudent);
-            var updatedDto = mapper.Map<StudentDto>(model);
-            return Ok(updatedDto + "Student updated successfully");
+            await writeStudentRepo.UpdateAsync(existingStudent);
+            var updatedDto = mapper.Map<StudentDto>(existingStudent);
+            return Ok(new { message = "Student updated successfully", data = updatedDto });
         }
 
         [HttpDelete("DeleteStudent")]

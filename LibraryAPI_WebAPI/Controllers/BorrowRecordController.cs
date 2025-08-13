@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using LibraryAPI.Application.Dtos.BorrowRecordDtos;
 using LibraryAPI.Application.Repositories.BorrowRecordRepos;
 using LibraryAPI.Domain.Entities;
+using LibraryAPI.Persistence.Repositories.BookRepos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -46,20 +47,21 @@ namespace LibraryAPI_WebAPI.Controllers
             await writeBorrowRecordRepo.AddAsync(entity);
 
             var createdDto = await readBorrowRecordRepo.Table.Where(a => a.Id == entity.Id)
-                .ProjectTo<BorrowRecord>(mapper.ConfigurationProvider)
+                .ProjectTo<BorrowRecordDto>(mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
             return CreatedAtAction(nameof(GetBorrowRecordById), new { id = createdDto.Id }, createdDto);
         }
 
-        [HttpPut("UpdateBorrowRecord")]
+        [HttpPut("UpdateBorrowRecord/{id:guid}")]
         public async Task<ActionResult<BorrowRecordDto>> UpdateBorrowRecord(Guid id, [FromBody] UpdateBorrowRecordDto model)
         {
-            var existingBook = await readBorrowRecordRepo.GetByIdAsync(id);
-            if (existingBook == null)
+            var existingBorrowRecord = await readBorrowRecordRepo.GetByIdAsync(id);
+            if (existingBorrowRecord == null)
                 return NotFound(new { Message = "Borrow Record not found" });
-            mapper.Map(model, existingBook);
-            var updatedDto = mapper.Map<BorrowRecordDto>(model);
-            return Ok(updatedDto + "Borrow Record updated successfully");
+            mapper.Map(model, existingBorrowRecord);
+            await writeBorrowRecordRepo.UpdateAsync(existingBorrowRecord);
+            var updatedDto = mapper.Map<BorrowRecordDto>(existingBorrowRecord);
+            return Ok(new { message = "Borrow Record updated successfully", data = updatedDto });
         }
 
         [HttpDelete("DeleteBorrowRecord")]

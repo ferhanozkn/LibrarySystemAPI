@@ -2,6 +2,7 @@ namespace LibraryAPI.Application.Dtos.CategoryDtos;
 
 public class CreateCategoryDto
 {
+    public Guid BookId { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
 }

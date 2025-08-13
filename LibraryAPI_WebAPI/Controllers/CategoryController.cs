@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using LibraryAPI.Application.Dtos.CategoryDtos;
 using LibraryAPI.Application.Repositories.CategoryRepos;
 using LibraryAPI.Domain.Entities;
+using LibraryAPI.Persistence.Repositories.BookRepos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -46,20 +47,21 @@ namespace LibraryAPI_WebAPI.Controllers
             await writeCategoryRepo.AddAsync(entity);
 
             var createdDto = await readCategoryRepo.Table.Where(a => a.Id == entity.Id)
-                .ProjectTo<Category>(mapper.ConfigurationProvider)
+                .ProjectTo<CategoryDto>(mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
             return CreatedAtAction(nameof(GetCategoryById), new { id = createdDto.Id }, createdDto);
         }
 
-        [HttpPut("UpdateCategory")]
+        [HttpPut("UpdateCategory/{id:guid}")]
         public async Task<ActionResult<CategoryDto>> UpdateCategory(Guid id, [FromBody] UpdateCategoryDto model)
         {
             var existingCategory = await readCategoryRepo.GetByIdAsync(id);
             if (existingCategory == null)
                 return NotFound(new { Message = "Category not found" });
             mapper.Map(model, existingCategory);
-            var updatedDto = mapper.Map<CategoryDto>(model);
-            return Ok(updatedDto + "Category updated successfully");
+            await writeCategoryRepo.UpdateAsync(existingCategory);
+            var updatedDto = mapper.Map<CategoryDto>(existingCategory);
+            return Ok(new { message = "Category updated successfully", data = updatedDto });
         }
 
         [HttpDelete("DeleteCategory")]

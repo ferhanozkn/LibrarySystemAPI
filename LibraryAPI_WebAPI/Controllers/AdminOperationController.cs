@@ -63,7 +63,7 @@ namespace LibraryAPI_WebAPI.Controllers
                 .ToListAsync();
         }
 
-        [HttpPut("UpdateAdminOperation")]
+        [HttpPut("UpdateAdminOperation/{id:guid}")]
         public async Task<IActionResult> UpdateAdminOperation(Guid id, [FromBody] UpdateAdminOperationDto model)
         {
             var existingAdminOperation = await readAdminOperationRepo.GetByIdAsync(id);

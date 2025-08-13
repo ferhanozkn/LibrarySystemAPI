@@ -24,9 +24,15 @@ namespace LibraryAPI_WebAPI.Controllers
         }
 
         [HttpGet("GetAllBooks")]
-        public async Task<List<Book>> GetAll()
+        public async Task<List<ListBookDto>> GetAll()
         {
-            return await readBookRepo.Table.Include(a => a.BorrowItems).ToListAsync();
+            return await readBookRepo.Table.Include(a => a.BorrowItems)
+                .Include(a => a.Author)
+                .Include(a => a.Publisher)
+                .Include(a => a.Language)
+                .Include(a => a.Category)
+                .ProjectTo<ListBookDto>(mapper.ConfigurationProvider)
+                .ToListAsync();
         }
 
         [HttpGet("GetBookById")]
@@ -54,15 +60,16 @@ namespace LibraryAPI_WebAPI.Controllers
             return CreatedAtAction(nameof(GetBookById), new {id = createdDto.Id}, createdDto);
         }
 
-        [HttpPut("UpdateBook")]
+        [HttpPut("UpdateBook/{id:guid}")]
         public async Task<ActionResult<BookDto>> UpdateBook(Guid id,  [FromBody] UpdateBookDto model)
         {
             var existingBook = await readBookRepo.GetByIdAsync(id);
             if (existingBook == null)
                 return NotFound(new { Message = "Book not found" });
             mapper.Map(model, existingBook);
-            var updatedDto = mapper.Map<BookDto>(model);
-            return Ok(updatedDto + "Book updated successfully");
+            await writeBookRepo.UpdateAsync(existingBook);
+            var updatedDto = mapper.Map<BookDto>(existingBook);
+            return Ok(new { message = "Book updated successfully", data = updatedDto });
         }
 
         [HttpDelete("DeleteBook")]

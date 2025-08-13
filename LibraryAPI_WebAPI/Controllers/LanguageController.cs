@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using LibraryAPI.Application.Dtos.LanguageDtos;
 using LibraryAPI.Application.Repositories.LanguageRepos;
 using LibraryAPI.Domain.Entities;
+using LibraryAPI.Persistence.Repositories.BookRepos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -46,20 +47,21 @@ namespace LibraryAPI_WebAPI.Controllers
             await writeLanguageRepo.AddAsync(entity);
 
             var createdDto = await readLanguageRepo.Table.Where(a => a.Id == entity.Id)
-                .ProjectTo<Language>(mapper.ConfigurationProvider)
+                .ProjectTo<LanguageDto>(mapper.ConfigurationProvider)
                 .FirstOrDefaultAsync();
             return CreatedAtAction(nameof(GetLanguageById), new { id = createdDto.Id }, createdDto);
         }
 
-        [HttpPut("UpdateLanguage")]
+        [HttpPut("UpdateLanguage/{id:guid}")]
         public async Task<ActionResult<LanguageDto>> UpdateLanguage(Guid id, [FromBody] UpdateLanguageDto model)
         {
             var existingLanguage = await readLanguageRepo.GetByIdAsync(id);
             if (existingLanguage == null)
                 return NotFound(new { Message = "Language not found" });
             mapper.Map(model, existingLanguage);
-            var updatedDto = mapper.Map<LanguageDto>(model);
-            return Ok(updatedDto + "Language updated successfully");
+            await writeLanguageRepo.UpdateAsync(existingLanguage);
+            var updatedDto = mapper.Map<LanguageDto>(existingLanguage);
+            return Ok(new { message = "Language updated successfully", data = updatedDto });
         }
 
         [HttpDelete("DeleteLanguage")]

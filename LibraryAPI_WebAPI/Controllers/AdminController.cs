@@ -58,7 +58,7 @@ namespace LibraryAPI_WebAPI.Controllers
             return CreatedAtAction(nameof(GetAdminById), new { id = createdDto.Id }, createdDto);
         }
 
-        [HttpPut("UpdateAdminById")]
+        [HttpPut("UpdateAdminById/{id:guid}")]
         public async Task<IActionResult> UpdateAdmin(Guid id, [FromBody] UpdateAdminDto model)
         {
             var admin = await _readAdminRepo.GetByIdAsync(id);
