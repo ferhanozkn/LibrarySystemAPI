@@ -25,7 +25,7 @@ namespace LibraryAPI.Application.Validations.AdminValidators
             RuleFor(x => x.Password).NotEmpty().WithMessage("Şifrenizi girmelisiniz!!!")
                 .MinimumLength(8).WithMessage("Şifreniz en az 8 karakterli olmalıdır!!!")
                 .MaximumLength(16).WithMessage("Şifreniz en az 16 karakterli olmalıdır!!!")
-                .Matches(@"[A-Z}").WithMessage("Şifreniz en az 1 tane büyük harf içermelidir!!!")
+                .Matches(@"[A-Z]").WithMessage("Şifreniz en az 1 tane büyük harf içermelidir!!!")
                 .Matches(@"[!@#$%^&*(),.?""{}|<>]").WithMessage("Şifreniz en az bir özel karakter içermelidir!!!");
         }
     }

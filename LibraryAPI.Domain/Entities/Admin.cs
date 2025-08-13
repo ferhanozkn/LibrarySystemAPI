@@ -4,6 +4,8 @@ namespace LibraryAPI.Domain.Entities;
 
 public class Admin : BaseEntity
 {
+    public string? RefreshToken { get; set; }
+    public DateTime? RefreshTokenExpiryTime { get; set; }
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
