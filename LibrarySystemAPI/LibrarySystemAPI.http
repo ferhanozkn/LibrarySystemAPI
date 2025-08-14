@@ -1,6 +1,0 @@
-@LibrarySystemAPI_HostAddress = http://localhost:5171
-
-GET {{LibrarySystemAPI_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
