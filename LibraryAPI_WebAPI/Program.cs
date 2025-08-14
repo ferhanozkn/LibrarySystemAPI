@@ -27,7 +27,7 @@ builder.Services
             ValidateAudience = true,
             ValidateIssuerSigningKey = true,
             ValidateLifetime = true,
-            ClockSkew = TimeSpan.FromSeconds(30)
+            ClockSkew = TimeSpan.Zero
         };
     });
 builder.Services.AddPersistenceServices();

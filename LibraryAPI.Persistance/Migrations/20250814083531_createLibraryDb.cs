@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace LibraryAPI.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class createDb : Migration
+    public partial class createLibraryDb : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -16,6 +16,15 @@ namespace LibraryAPI.Persistence.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CurrentToken = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CurrentTokenExpiresAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    CurrentTokenCreatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    CurrentTokenRevokedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    RefreshToken = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    RefreshTokenExpiresAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    RefreshTokenCreatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    RefreshTokenRevokedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    RefreshTokenReplacedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -101,6 +110,15 @@ namespace LibraryAPI.Persistence.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CurrentToken = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CurrentTokenExpiresAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    CurrentTokenCreatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    CurrentTokenRevokedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    RefreshToken = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    RefreshTokenExpiresAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    RefreshTokenCreatedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    RefreshTokenRevokedAt = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    RefreshTokenReplacedBy = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false),

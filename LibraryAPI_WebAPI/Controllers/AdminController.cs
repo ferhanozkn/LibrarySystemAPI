@@ -3,6 +3,7 @@ using AutoMapper.QueryableExtensions;
 using LibraryAPI.Application.Dtos.AdminDtos;
 using LibraryAPI.Application.Repositories.AdminRepos;
 using LibraryAPI.Domain.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,6 +11,7 @@ namespace LibraryAPI_WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class AdminController : Controller
     {
         private readonly IReadAdminRepo _readAdminRepo;
