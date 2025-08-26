@@ -1,5 +1,6 @@
 ﻿using LibraryAPI.Application.Dtos.AuthorDtos;
 using LibraryAPI.Application.Dtos.CategoryDtos;
+using LibraryAPI.Application.Dtos.ImageDtos;
 using LibraryAPI.Application.Dtos.LanguageDtos;
 using LibraryAPI.Application.Dtos.PublisherDtos;
 
@@ -16,6 +17,7 @@ namespace LibraryAPI.Application.Dtos.BookDtos
         public CategoryDto Category { get; set; }
         public PublisherDto Publisher { get; set; }
         public AuthorDto Author { get; set; }
+        public ImageDto Image { get; set; }
 
     }
 }

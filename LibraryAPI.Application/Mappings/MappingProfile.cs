@@ -5,9 +5,12 @@ using LibraryAPI.Application.Dtos.AuthorDtos;
 using LibraryAPI.Application.Dtos.BookDtos;
 using LibraryAPI.Application.Dtos.BorrowItemDtos;
 using LibraryAPI.Application.Dtos.CategoryDtos;
+using LibraryAPI.Application.Dtos.ImageDtos;
 using LibraryAPI.Application.Dtos.LanguageDtos;
 using LibraryAPI.Application.Dtos.PublisherDtos;
+using LibraryAPI.Application.Dtos.StockDtos;
 using LibraryAPI.Application.Dtos.StudentDtos;
+using LibraryAPI.Application.Dtos.WarehouseDtos;
 using LibraryAPI.Domain.Entities;
 
 namespace LibraryAPI.Application.Mappings
@@ -53,6 +56,18 @@ namespace LibraryAPI.Application.Mappings
             CreateMap<Student, StudentDto>().ReverseMap();
             CreateMap<CreateStudentDto, Student>();
             CreateMap<UpdateStudentDto, Student>();
+
+            CreateMap<Image, ImageDto>().ReverseMap();
+            CreateMap<CreateImageDto, Image>();
+            CreateMap<UpdateImageDto, Image>();
+            
+            CreateMap<Stock, StockDto>().ReverseMap();
+            CreateMap<CreateStockDto, Stock>();
+            CreateMap<UpdateStockDto, Stock>();
+            
+            CreateMap<Warehouse, WarehouseDto>().ReverseMap();
+            CreateMap<CreateWarehouseDto, Warehouse>();
+            CreateMap<UpdateWarehouseDto, Warehouse>();
         }
     }
 }

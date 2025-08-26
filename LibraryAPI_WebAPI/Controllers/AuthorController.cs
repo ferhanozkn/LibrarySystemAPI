@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using LibraryAPI.Application.Dtos.AuthorDtos;
-using LibraryAPI.Application.Repositories;
 using LibraryAPI.Application.Repositories.AuthorRepos;
 using LibraryAPI.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;

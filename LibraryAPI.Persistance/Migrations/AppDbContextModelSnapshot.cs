@@ -294,6 +294,36 @@ namespace LibraryAPI.Persistence.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("LibraryAPI.Domain.Entities.Image", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("BookId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Extension")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BookId");
+
+                    b.ToTable("Images");
+                });
+
             modelBuilder.Entity("LibraryAPI.Domain.Entities.Language", b =>
                 {
                     b.Property<Guid>("Id")
@@ -527,6 +557,17 @@ namespace LibraryAPI.Persistence.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("LibraryAPI.Domain.Entities.Image", b =>
+                {
+                    b.HasOne("LibraryAPI.Domain.Entities.Book", "Book")
+                        .WithMany("Images")
+                        .HasForeignKey("BookId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Book");
+                });
+
             modelBuilder.Entity("LibraryAPI.Domain.Entities.Admin", b =>
                 {
                     b.Navigation("AdminOperations");
@@ -540,6 +581,8 @@ namespace LibraryAPI.Persistence.Migrations
             modelBuilder.Entity("LibraryAPI.Domain.Entities.Book", b =>
                 {
                     b.Navigation("BorrowItems");
+
+                    b.Navigation("Images");
                 });
 
             modelBuilder.Entity("LibraryAPI.Domain.Entities.BorrowRecord", b =>

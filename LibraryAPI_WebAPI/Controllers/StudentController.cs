@@ -3,7 +3,6 @@ using AutoMapper.QueryableExtensions;
 using LibraryAPI.Application.Dtos.StudentDtos;
 using LibraryAPI.Application.Repositories.StudentRepos;
 using LibraryAPI.Domain.Entities;
-using LibraryAPI.Persistence.Repositories.BookRepos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 

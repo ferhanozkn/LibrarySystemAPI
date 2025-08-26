@@ -9,7 +9,6 @@ public class Book : BaseEntity
     public string Description { get; set; } = string.Empty;
     public int PublishedYear { get; set; }
     public DateTime PublishedDate { get; set; }
-
     public Category Category { get; set; }
     public Guid CategoryId { get; set; }
     public Publisher Publisher { get; set; }
@@ -18,6 +17,8 @@ public class Book : BaseEntity
     public Guid AuthorId { get; set; }
     public Language Language{ get; set; }
     public Guid LanguageId { get; set; }
-
+    
+    public ICollection<Stock> Stocks { get; set; }
     public ICollection<BorrowItem> BorrowItems { get; set; }
+    public ICollection<Image> Images { get; set; }
 }

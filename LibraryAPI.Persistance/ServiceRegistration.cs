@@ -5,6 +5,7 @@ using LibraryAPI.Application.Repositories.BookRepos;
 using LibraryAPI.Application.Repositories.BorrowItemRepos;
 using LibraryAPI.Application.Repositories.BorrowRecordRepos;
 using LibraryAPI.Application.Repositories.CategoryRepos;
+using LibraryAPI.Application.Repositories.ImageRepos;
 using LibraryAPI.Application.Repositories.LanguageRepos;
 using LibraryAPI.Application.Repositories.PublisherRepos;
 using LibraryAPI.Application.Repositories.StudentRepos;
@@ -17,6 +18,7 @@ using LibraryAPI.Persistence.Repositories.BookRepos;
 using LibraryAPI.Persistence.Repositories.BorrowItemRepos;
 using LibraryAPI.Persistence.Repositories.BorrowRecordRepos;
 using LibraryAPI.Persistence.Repositories.CategoryRepos;
+using LibraryAPI.Persistence.Repositories.ImageRepos;
 using LibraryAPI.Persistence.Repositories.LanguageRepos;
 using LibraryAPI.Persistence.Repositories.PublisherRepos;
 using LibraryAPI.Persistence.Repositories.StudentRepos;
@@ -62,6 +64,9 @@ namespace LibraryAPI.Persistence
 
             services.AddScoped<IReadStudentRepo, ReadStudentRepo>();
             services.AddScoped<IWriteStudentRepo, WriteStudentRepo>();
+
+            services.AddScoped<IReadImageRepo, ReadImageRepo>();
+            services.AddScoped<IWriteImageRepo, WriteImageRepo>();
         }
     }
 }
