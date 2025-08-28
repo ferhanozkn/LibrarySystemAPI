@@ -41,7 +41,7 @@ namespace LibraryAPI_WebAPI.Controllers
         }
 
         [HttpPost("AddLanguage")]
-        public async Task<ActionResult<LanguageDto>> AddLanguage([FromBody] CreateLanguageDto model)
+        public async Task<ActionResult<LanguageDto>> AddLanguage(CreateLanguageDto model)
         {
             var entity = mapper.Map<Language>(model);
             await writeLanguageRepo.AddAsync(entity);
